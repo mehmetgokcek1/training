@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoSprint MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+  <main class="app shell">
+    <header class="topbar card">
+      <div class="stat">
+        <span class="label">XP</span>
+        <strong id="xpValue">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Seri</span>
+        <strong id="streakValue">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Kalp</span>
+        <strong id="heartsValue">3</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Seviye</span>
+        <select id="levelSelect" class="level-select" aria-label="Seviye sec">
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+          <option value="C2">C2</option>
+        </select>
+      </div>
+      <div class="goal-wrap">
+        <div class="goal-title">Günlük hedef: <span id="goalValue">30 XP</span></div>
+        <div class="goal-bar">
+          <div id="goalFill" class="goal-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="lesson card">
+      <div class="lesson-head">
+        <span id="badge" class="badge">Yeni ders</span>
+        <span id="progressText" class="progress-text">0 / 0</span>
+      </div>
+      <h1 id="prompt">Yukleniyor...</h1>
+      <p id="hint" class="hint"></p>
+
+      <div id="choices" class="choices"></div>
+
+      <div id="inputArea" class="input-area hidden">
+        <input id="answerInput" type="text" autocomplete="off" placeholder="Cevabi yaz..." />
+      </div>
+
+      <div id="builderArea" class="builder-area hidden">
+        <div id="reorderOutput" class="reorder-output">Siraladigin kelimeler burada gorunecek.</div>
+        <div class="builder-actions">
+          <button id="undoTokenBtn" class="btn secondary mini">Geri Al</button>
+          <button id="resetTokenBtn" class="btn secondary mini">Sifirla</button>
+        </div>
+      </div>
+
+      <div id="guidedArea" class="guided-area hidden"></div>
+
+      <div id="feedback" class="feedback hidden"></div>
+
+      <div class="actions">
+        <button id="checkBtn" class="btn primary">Kontrol Et</button>
+        <button id="nextBtn" class="btn secondary hidden">Devam Et</button>
+      </div>
+    </section>
+
+    <section class="side card">
+      <h2>Bugunluk odak</h2>
+      <ul id="focusList" class="focus-list"></ul>
+      <div class="footer-note">
+        Yanlis yaptiklarin otomatik olarak tekrar havuzuna eklenir.
+      </div>
+    </section>
+  </main>
+
+  <dialog id="summaryDialog">
+    <h2>Seans tamamlandi</h2>
+    <p id="summaryText"></p>
+    <div class="dialog-actions">
+      <button id="playAgainBtn" class="btn primary">Yeni tur baslat</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
